@@ -73,7 +73,7 @@ with row1_col1:
         filtered_df, 
         x="Monthly_expenses_$", 
         nbins=20, 
-        kde=True, 
+       
         labels={"Monthly_expenses_$": "Monthly Expense ($)"},
         color_discrete_sequence=["#636EFA"]
     )
