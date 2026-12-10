@@ -9,7 +9,7 @@ st.set_page_config(page_title="Student Expenses Dashboard", layout="wide")
 # Load Data
 @st.cache_data
 def load_data():
-    file_path = "/content/drive/MyDrive/Student Monthly Expenses/University Students Monthly Expenses.csv"
+    file_path = "University Students Monthly Expenses.csv"
     df = pd.read_csv(file_path)
     df.columns = df.columns.str.strip()
     df = df.drop_duplicates()
