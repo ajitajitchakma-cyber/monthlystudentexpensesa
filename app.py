@@ -20,9 +20,9 @@ def load_data():
         
     numeric_columns = ['Age', 'Games_&_Hobbies', 'Cosmetics_&_Self-care', 'Monthly_Subscription', 'Monthly_expenses_$']
     for col in numeric_columns:
+        df[col] = df[col].astype(str).str.replace(r'[$,]', '', regex=True).str.strip()
         df[col] = pd.to_numeric(df[col], errors='coerce')
         df[col] = df[col].fillna(df[col].median())
-        
     for col in categorical_columns:
         if df[col].notna().any():
             df[col] = df[col].fillna(df[col].mode()[0])
